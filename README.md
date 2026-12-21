@@ -42,7 +42,7 @@ Payvo only reads notifications from the payment apps you use — it never access
 ## 📦 Installation
 
 ### Option 1: Download the APK
-Grab the latest APK from the [Releases](../../releases) page and install it on your Android device. You'll need to grant notification access permission during setup for automatic transaction capture to work.
+Grab the latest APK ([Payvo-v1.2.1.apk](Payvo-v1.2.1.apk)) and install it on your Android device. You'll need to grant notification access permission during setup for automatic transaction capture to work.
 
 ### Option 2: Build from source
 
