@@ -354,6 +354,7 @@
   const metaEl = $('#apk-meta')
   const releaseVersion = $('#release-version')
   const releaseNotes = $('#release-notes')
+  const footVersion = $('#foot-version')
   if ((metaEl || releaseVersion || releaseNotes) && window.fetch) {
     fetch('update.json', { cache: 'no-store' })
       .then((res) => (res.ok ? res.json() : null))
@@ -372,6 +373,7 @@
         }
         if (releaseVersion) releaseVersion.textContent = 'v' + manifest.versionName
         if (releaseNotes && manifest.notes) releaseNotes.textContent = manifest.notes
+        if (footVersion) footVersion.textContent = 'v' + manifest.versionName
       })
       .catch(() => {
         /* keep the static fallback */
