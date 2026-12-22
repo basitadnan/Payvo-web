@@ -163,7 +163,12 @@
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return
           const id = `#${entry.target.id}`
-          navLinks.forEach((a) => a.classList.toggle('is-current', a.getAttribute('href') === id))
+          navLinks.forEach((a) => {
+            const active = a.getAttribute('href') === id
+            a.classList.toggle('is-current', active)
+            if (active) a.setAttribute('aria-current', 'true')
+            else a.removeAttribute('aria-current')
+          })
         })
       },
       { rootMargin: '-45% 0px -50% 0px' }

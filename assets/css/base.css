@@ -8,6 +8,11 @@
   box-sizing: border-box;
 }
 
+/* Anchored sections clear the sticky nav */
+[id] {
+  scroll-margin-top: calc(var(--nav-h) + 16px);
+}
+
 * {
   margin: 0;
   padding: 0;
