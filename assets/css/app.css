@@ -982,3 +982,245 @@ body.menu-open {
     justify-content: center;
   }
 }
+
+/* =========================================================================
+   FEATURES — bento
+   ========================================================================= */
+
+.bento {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-5);
+}
+
+.bento-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: var(--s-6);
+  border: var(--hairline);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  transition: border-color var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-out);
+}
+
+.bento-card:hover {
+  border-color: var(--rule-strong);
+  box-shadow: var(--shadow-card);
+  transform: translateY(-2px);
+}
+
+.bento-card .h3 {
+  font-size: var(--text-lg);
+  margin-top: var(--s-1);
+}
+
+.bento-card .body {
+  font-size: var(--text-md);
+}
+
+.b-wide {
+  grid-column: span 2;
+}
+
+/* Parse flow — flagship card */
+.b-parse {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: var(--s-7);
+  align-items: center;
+}
+
+.bento-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.parse-flow {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  padding: var(--s-4);
+  border-radius: var(--r-control);
+  background: var(--inset);
+  border: var(--hairline);
+}
+
+.parse-row {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: 10px 12px;
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  border: var(--hairline);
+}
+
+.parse-row.is-parsed {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-wash);
+}
+
+.parse-row.is-logged {
+  background: var(--in-wash);
+  border-color: transparent;
+}
+
+.parse-text {
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.parse-arrow {
+  display: grid;
+  place-items: center;
+  height: 18px;
+  color: var(--faint);
+}
+
+.parse-arrow svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Category list */
+.cat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: var(--s-4);
+}
+
+.cat-list li {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+}
+
+.cat-list i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.cat-list b {
+  margin-left: auto;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Mini bars */
+.viz-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 78px;
+  margin-top: auto;
+  padding-top: var(--s-4);
+}
+
+.viz-bars i {
+  flex: 1;
+  height: calc(var(--h) * 100%);
+  border-radius: 6px 6px 3px 3px;
+  background: linear-gradient(180deg, var(--accent-light), var(--accent));
+  opacity: 0.85;
+  transform-origin: bottom;
+  transition: transform var(--dur-slow) var(--ease-spring);
+}
+
+.b-insights:hover .viz-bars i {
+  transform: scaleY(1.06);
+}
+
+/* Recap mini card */
+.recap-mini {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: auto;
+  padding: var(--s-4);
+  border-radius: var(--r-control);
+  background: linear-gradient(140deg, var(--hero-a), var(--hero-b) 60%, var(--hero-c));
+  color: #fff;
+}
+
+.recap-mini-label {
+  font-size: var(--text-2xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.recap-mini-amt {
+  font-size: var(--text-xl);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.recap-mini-meta {
+  font-size: var(--text-xs);
+  color: rgba(255, 255, 255, 0.74);
+}
+
+/* Manual pills */
+.manual-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: var(--s-4);
+}
+
+.manual-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: var(--r-pill);
+  border: var(--hairline);
+  background: var(--raised);
+  font-size: var(--text-xs);
+  color: var(--ink-soft);
+}
+
+.manual-pill i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+@media (max-width: 1000px) {
+  .bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .b-wide {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 720px) {
+  .bento {
+    grid-template-columns: 1fr;
+  }
+
+  .b-wide {
+    grid-column: span 1;
+  }
+
+  .b-parse {
+    grid-template-columns: 1fr;
+  }
+}
