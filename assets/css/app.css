@@ -2617,6 +2617,10 @@ body.menu-open {
   margin-top: var(--s-3);
 }
 
+.legal ul + p {
+  margin-top: var(--s-4);
+}
+
 .legal ul {
   display: flex;
   flex-direction: column;
