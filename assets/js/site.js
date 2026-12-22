@@ -350,6 +350,29 @@
     })
   }
 
+  /* ---------- Download: version + size from update.json ---------- */
+  const metaEl = $('#apk-meta')
+  if (metaEl && window.fetch) {
+    fetch('update.json', { cache: 'no-store' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((manifest) => {
+        if (!manifest || !manifest.versionName) return
+        const name = (manifest.apkUrl || '').split('/').pop() || 'Payvo.apk'
+        const parts = [name]
+        if (manifest.sizeBytes) {
+          parts.push('~' + (manifest.sizeBytes / 1024 / 1024).toFixed(1) + ' MB')
+        }
+        parts.push('v' + manifest.versionName)
+        parts.push('Android 8.0+')
+        metaEl.innerHTML = parts
+          .map((t) => '<span>' + t + '</span>')
+          .join('<i>·</i>')
+      })
+      .catch(() => {
+        /* keep the static fallback */
+      })
+  }
+
   /* ---------- Scroll reveal ---------- */
   const revealEls = $$('[data-reveal]')
   if (revealEls.length && 'IntersectionObserver' in window && !reduceMotion) {

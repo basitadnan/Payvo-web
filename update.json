@@ -2,5 +2,6 @@
   "versionCode": 14,
   "versionName": "1.2.2",
   "apkUrl": "https://github.com/basitadnan/Payvo-web/raw/main/Payvo-v1.2.2.apk",
-  "notes": "Update checks now reach the hosted release manifest. This is the first build that can tell you about new versions."
+  "notes": "Update checks now reach the hosted release manifest. This is the first build that can tell you about new versions.",
+  "sizeBytes": 7230503
 }
