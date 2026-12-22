@@ -144,3 +144,65 @@
     display: none;
   }
 }
+
+/* ---------- Nav behaviour ---------- */
+
+.nav-progress {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 2px;
+  width: 100%;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: var(--accent);
+  opacity: 0.9;
+}
+
+/* Mobile sheet: drops under the bar, paper surface, big touch targets */
+.nav-sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--nav-h);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--s-3) var(--s-4) var(--s-5);
+  background: var(--surface);
+  border-bottom: var(--hairline);
+  box-shadow: var(--shadow-pop);
+  animation: fade-up var(--dur-base) var(--ease-out) both;
+}
+
+.nav-sheet[hidden] {
+  display: none;
+}
+
+.nav-sheet a:not(.btn) {
+  padding: 13px var(--s-3);
+  border-radius: var(--r-sm);
+  font-size: var(--text-base);
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+.nav-sheet a:not(.btn):hover,
+.nav-sheet a:not(.btn):active {
+  background: var(--inset);
+  color: var(--ink);
+}
+
+.nav-sheet .btn {
+  margin-top: var(--s-3);
+  height: 46px;
+}
+
+.nav-burger[aria-expanded='true'] {
+  background: var(--inset);
+  border-color: var(--rule-strong);
+}
+
+body.menu-open {
+  overflow: hidden;
+}
