@@ -51,6 +51,51 @@
   const year = $('#year')
   if (year) year.textContent = String(new Date().getFullYear())
 
+  /* ---------- Theme: accent + light/dark ---------- */
+  const root = document.documentElement
+  const accentBtns = $$('[data-accent-btn]')
+  const themeBtns = $$('[data-theme-toggle]')
+
+  const syncAccent = (value) => {
+    accentBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.accentBtn === value)))
+  }
+  const syncTheme = () => {
+    const dark = root.dataset.theme === 'dark'
+    themeBtns.forEach((b) => {
+      b.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme')
+      b.setAttribute('title', dark ? 'Light theme' : 'Dark theme')
+    })
+  }
+
+  syncAccent(root.dataset.accent || 'jade')
+  syncTheme()
+
+  accentBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const value = btn.dataset.accentBtn
+      root.dataset.accent = value
+      try {
+        localStorage.setItem('payvo-accent', value)
+      } catch (e) {
+        /* private mode — still applies for this view */
+      }
+      syncAccent(value)
+    })
+  })
+
+  themeBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const next = root.dataset.theme === 'dark' ? 'light' : 'dark'
+      root.dataset.theme = next
+      try {
+        localStorage.setItem('payvo-theme', next)
+      } catch (e) {
+        /* private mode */
+      }
+      syncTheme()
+    })
+  })
+
   /* ---------- Nav: scrolled state ---------- */
   const nav = $('#nav')
   if (nav) {
