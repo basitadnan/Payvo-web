@@ -379,6 +379,128 @@
       </div>
     </section>
 
+
+    <!-- ===================== LIVE DEMO ===================== -->
+    <section class="section demo-section" id="demo">
+      <div class="wrap">
+        <div class="sec-head" data-reveal>
+          <span class="eyebrow">Live demo</span>
+          <h2 class="h2">See a notification<br>become a ledger entry.</h2>
+          <p class="lead">Tap a button and watch Payvo catch the alert, pull out the details and file it — the same way it happens on your phone.</p>
+        </div>
+
+        <div class="demo-grid">
+          <div class="demo-left" data-reveal>
+            <div class="demo-btns">
+              <button class="demo-btn" type="button" data-sim="received">
+                <span class="demo-btn-icon is-in">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+                </span>
+                <span class="demo-btn-text"><b>Simulate received</b><small>A friend sends you money via Easypaisa</small></span>
+              </button>
+
+              <button class="demo-btn" type="button" data-sim="sent">
+                <span class="demo-btn-icon is-out">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+                </span>
+                <span class="demo-btn-text"><b>Simulate sent</b><small>You pay a bill via NayaPay</small></span>
+              </button>
+
+              <button class="demo-btn" type="button" data-sim="cash">
+                <span class="demo-btn-icon is-cash">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                </span>
+                <span class="demo-btn-text"><b>Add a cash payment</b><small>No notification — you log it yourself</small></span>
+              </button>
+            </div>
+
+            <div class="console" id="demo-log" aria-live="polite" aria-label="Parser log">
+              <div class="log-line is-dim">Payvo parser ready</div>
+              <div class="log-line is-dim">Listening for Easypaisa &amp; NayaPay notifications…</div>
+            </div>
+          </div>
+
+          <div class="demo-stage" data-reveal style="--reveal-delay:90ms">
+            <div class="phone demo-phone">
+              <div class="phone-screen">
+                <div class="ph-status">
+                  <span>9:41</span>
+                  <span class="ph-status-icons" aria-hidden="true"><i></i><i></i><i></i></span>
+                </div>
+
+                <div class="ph-greet">
+                  <div class="ph-hi">Demo account</div>
+                  <div class="ph-name">Try it →</div>
+                </div>
+
+                <div class="ph-hero">
+                  <div class="ph-hero-top">
+                    <span class="ph-hero-label">Total balance</span>
+                    <span class="ph-live"><i></i>Live</span>
+                  </div>
+                  <div class="ph-hero-amt num" id="demo-bal">Rs 3,948.00</div>
+                  <div class="ph-hero-meta">Updates as alerts land</div>
+                </div>
+
+                <div class="ph-flows">
+                  <div class="ph-flow">
+                    <span class="ph-flow-icon is-in">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+                    </span>
+                    <span class="ph-flow-lbl">Money in</span>
+                    <span class="ph-flow-amt is-in num" id="demo-in">Rs 1,500</span>
+                  </div>
+                  <div class="ph-flow">
+                    <span class="ph-flow-icon is-out">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+                    </span>
+                    <span class="ph-flow-lbl">Money out</span>
+                    <span class="ph-flow-amt is-out num" id="demo-out">Rs 550</span>
+                  </div>
+                </div>
+
+                <div class="ph-section-head">
+                  <span>Recent</span>
+                  <span class="ph-link">Live</span>
+                </div>
+                <ul class="ph-rows" id="demo-rows">
+                  <li>
+                    <span class="ph-avatar is-in">S</span>
+                    <span class="ph-row-mid"><b>Sana Malik</b><small>Today · 8:12 AM</small></span>
+                    <span class="ph-amt is-in num">+ Rs 500</span>
+                  </li>
+                  <li>
+                    <span class="ph-avatar is-out">G</span>
+                    <span class="ph-row-mid"><b>Grocery Store</b><small>Today · 7:40 AM</small></span>
+                    <span class="ph-amt is-out num">− Rs 550</span>
+                  </li>
+                </ul>
+
+                <div class="ph-nav" aria-hidden="true">
+                  <span class="is-on"><i></i>Home</span>
+                  <span><i></i>Ledger</span>
+                  <span><i></i>Insights</span>
+                </div>
+              </div>
+
+              <div class="ph-notif" id="demo-notif" aria-hidden="true">
+                <span class="ph-notif-app" id="demo-notif-app">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4-8 5-8-5V6l8 5 8-5Z"/></svg>
+                </span>
+                <span class="ph-notif-body">
+                  <span class="ph-notif-src" id="demo-notif-src">Easypaisa · now</span>
+                  <span class="ph-notif-msg" id="demo-notif-msg"></span>
+                </span>
+                <span class="ph-notif-check" id="demo-notif-check">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- @sections -->
   </main>
 
