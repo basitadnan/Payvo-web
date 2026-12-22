@@ -9,6 +9,44 @@
   const $ = (sel, root = document) => root.querySelector(sel)
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel))
 
+  /* ---------- Shared helpers ---------- */
+  const fmtPKR = (n) => 'Rs ' + Math.round(n).toLocaleString('en-PK')
+  const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
+
+  /** Count a figure from one value to another; instant under reduced motion. */
+  const animateTo = (el, from, to, suffix = '') => {
+    if (!el) return
+    if (reduceMotion || from === to) {
+      el.textContent = fmtPKR(to) + suffix
+      return
+    }
+    const start = performance.now()
+    const dur = 700
+    const tick = (now) => {
+      const t = Math.min(1, (now - start) / dur)
+      const eased = 1 - Math.pow(1 - t, 3)
+      el.textContent = fmtPKR(from + (to - from) * eased) + suffix
+      if (t < 1) requestAnimationFrame(tick)
+    }
+    requestAnimationFrame(tick)
+  }
+
+  /** Prepend a ledger row to a phone mock list, keeping it at three rows. */
+  const prependRow = (list, { who, type, amount, meta = 'Just now', badge }) => {
+    if (!list) return
+    const polarity = type === 'in' ? 'is-in' : 'is-out'
+    const row = document.createElement('li')
+    row.style.animation = 'fade-up .5s var(--ease-out) both'
+    const initial = (badge || who).charAt(0).toUpperCase()
+    row.innerHTML =
+      '<span class="ph-avatar ' + polarity + '">' + initial + '</span>' +
+      '<span class="ph-row-mid"><b>' + who + '</b><small>' + meta + '</small></span>' +
+      '<span class="ph-amt num ' + polarity + '">' +
+      (type === 'in' ? '+' : '\u2212') + ' ' + fmtPKR(amount) + '</span>'
+    list.insertBefore(row, list.firstChild)
+    while (list.children.length > 3) list.lastElementChild.remove()
+  }
+
   /* ---------- Year ---------- */
   const year = $('#year')
   if (year) year.textContent = String(new Date().getFullYear())
@@ -105,48 +143,20 @@
       { src: 'Easypaisa', type: 'in', who: 'Sana Malik', amount: 5000 },
     ]
     const state = { bal: 3948, inc: 1500, out: 550 }
-    const fmt = (n) => 'Rs ' + Math.round(n).toLocaleString('en-PK')
     let i = 0
 
-    const animateTo = (el, from, to, suffix) => {
-      if (!el) return
-      if (reduceMotion) {
-        el.textContent = fmt(to) + suffix
-        return
-      }
-      const start = performance.now()
-      const dur = 700
-      const tick = (now) => {
-        const t = Math.min(1, (now - start) / dur)
-        const eased = 1 - Math.pow(1 - t, 3)
-        el.textContent = fmt(from + (to - from) * eased) + suffix
-        if (t < 1) requestAnimationFrame(tick)
-      }
-      requestAnimationFrame(tick)
-    }
-
     const commit = (d) => {
-      const delta = d.type === 'in' ? d.amount : -d.amount
       const oldBal = state.bal
-      state.bal += delta
+      const oldIn = state.inc
+      const oldOut = state.out
+      state.bal += d.type === 'in' ? d.amount : -d.amount
       if (d.type === 'in') state.inc += d.amount
       else state.out += d.amount
 
       animateTo(balEl, oldBal, state.bal, '.00')
-      animateTo(inEl, state.inc - (d.type === 'in' ? d.amount : 0), state.inc, '')
-      animateTo(outEl, state.out - (d.type === 'out' ? d.amount : 0), state.out, '')
-
-      if (!rowsEl) return
-      const row = document.createElement('li')
-      row.style.animation = 'fade-up .5s var(--ease-out) both'
-      row.innerHTML =
-        '<span class="ph-avatar ' + (d.type === 'in' ? 'is-in' : 'is-out') + '">' +
-        d.who.charAt(0).toUpperCase() +
-        '</span><span class="ph-row-mid"><b>' + d.who + '</b><small>Just now</small></span>' +
-        '<span class="ph-amt num ' + (d.type === 'in' ? 'is-in' : 'is-out') + '">' +
-        (d.type === 'in' ? '+' : '−') + ' ' + fmt(d.amount) + '</span>'
-      rowsEl.insertBefore(row, rowsEl.firstChild)
-      while (rowsEl.children.length > 3) rowsEl.lastElementChild.remove()
+      animateTo(inEl, oldIn, state.inc)
+      animateTo(outEl, oldOut, state.out)
+      prependRow(rowsEl, d)
     }
 
     const cycle = async () => {
@@ -155,8 +165,8 @@
       if (msgEl) {
         msgEl.textContent =
           d.type === 'in'
-            ? 'You received ' + fmt(d.amount) + ' from ' + d.who
-            : 'Payment of ' + fmt(d.amount) + ' to ' + d.who + ' was successful'
+            ? 'You received ' + fmtPKR(d.amount) + ' from ' + d.who
+            : 'Payment of ' + fmtPKR(d.amount) + ' to ' + d.who + ' was successful'
       }
       heroNotif.classList.add('is-shown')
       await wait(reduceMotion ? 400 : 900)
@@ -169,12 +179,130 @@
       await wait(900)
     }
 
-    const wait = (ms) => new Promise((r) => setTimeout(r, ms))
     // First drop a beat after load so the page has settled.
     setTimeout(() => {
       cycle().catch(() => {})
       if (!reduceMotion) setInterval(() => cycle().catch(() => {}), 7200)
     }, 1200)
+  }
+
+  /* ---------- Live demo: three simulations ---------- */
+  const demoBtns = $$('[data-sim]')
+  if (demoBtns.length) {
+    const log = $('#demo-log')
+    const phone = {
+      balEl: $('#demo-bal'),
+      inEl: $('#demo-in'),
+      outEl: $('#demo-out'),
+      rowsEl: $('#demo-rows'),
+      notif: $('#demo-notif'),
+      srcEl: $('#demo-notif-src'),
+      msgEl: $('#demo-notif-msg'),
+      check: $('#demo-notif-check'),
+      appIcon: $('#demo-notif-app'),
+    }
+    const state = { bal: 3948, inc: 1500, out: 550 }
+    let busy = false
+
+    const addLog = (html, cls = '') => {
+      if (!log) return
+      const line = document.createElement('div')
+      line.className = 'log-line ' + cls
+      line.innerHTML = html
+      log.appendChild(line)
+      while (log.children.length > 7) log.firstElementChild.remove()
+    }
+
+    const RECV = ['Zara Sheikh', 'Hamza Tariq', 'Ayesha Khan', 'Ahmed Raza']
+    const SENT = ['Electricity Bill', 'Internet Bill', 'Grocery Store', 'Mobile Load']
+    const CASH = ['Chai', 'Rickshaw', 'Street food', 'Parking']
+    const pick = (arr) => arr[Math.floor(Math.random() * arr.length)]
+    const randAmount = (min, max) => Math.floor(Math.random() * (max - min)) + min
+
+    const commit = (d) => {
+      const oldBal = state.bal
+      const oldIn = state.inc
+      const oldOut = state.out
+      state.bal += d.type === 'in' ? d.amount : -d.amount
+      if (d.type === 'in') state.inc += d.amount
+      else state.out += d.amount
+
+      animateTo(phone.balEl, oldBal, state.bal, '.00')
+      animateTo(phone.inEl, oldIn, state.inc)
+      animateTo(phone.outEl, oldOut, state.out)
+      prependRow(phone.rowsEl, d)
+    }
+
+    const dropNotif = async (d) => {
+      if (!phone.notif) return
+      if (phone.srcEl) phone.srcEl.textContent = d.src + ' · now'
+      if (phone.msgEl) phone.msgEl.textContent = d.message
+      phone.notif.classList.add('is-shown')
+      await wait(reduceMotion ? 300 : 850)
+      if (phone.check) phone.check.classList.add('is-popped')
+      await wait(reduceMotion ? 600 : 1100)
+    }
+
+    const dismissNotif = async () => {
+      if (!phone.notif) return
+      if (phone.check) phone.check.classList.remove('is-popped')
+      phone.notif.classList.remove('is-shown')
+      await wait(500)
+    }
+
+    const run = async (sim) => {
+      if (busy) return
+      busy = true
+      demoBtns.forEach((b) => (b.disabled = true))
+
+      if (sim === 'cash') {
+        // No notification — this is the manual-entry path.
+        const who = pick(CASH)
+        const amount = randAmount(60, 480)
+        addLog('<span class="lg-warn">Manual entry</span> · ' + who + ' · Rs ' + amount.toLocaleString('en-PK'))
+        await wait(450)
+        addLog('Picked category <span class="lg-accent">Food</span> · saved to ledger', 'is-dim')
+        await wait(500)
+        commit({ type: 'out', who, amount, meta: 'Cash · just now' })
+        addLog('<span class="lg-out">− Rs ' + amount.toLocaleString('en-PK') + '</span> logged by hand')
+      } else {
+        const type = sim === 'sent' ? 'out' : 'in'
+        const src = sim === 'sent' ? 'NayaPay' : 'Easypaisa'
+        const who = sim === 'sent' ? pick(SENT) : pick(RECV)
+        const amount = randAmount(200, 5000)
+        const message =
+          type === 'in'
+            ? 'You have received Rs ' + amount.toLocaleString('en-PK') + ' from ' + who
+            : 'Payment of Rs ' + amount.toLocaleString('en-PK') + ' to ' + who + ' was successful'
+
+        addLog('<span class="' + (type === 'in' ? 'lg-in' : 'lg-out') + '">' + src + ' notification intercepted</span>')
+        await wait(380)
+        addLog('Parsing: "' + message + '"', 'is-dim')
+        await wait(520)
+        addLog(
+          'Extracted <span class="lg-accent">Rs ' + amount.toLocaleString('en-PK') + '</span> · party · direction',
+          'is-dim'
+        )
+
+        await dropNotif({ src, message })
+        commit({ type, who, amount })
+        addLog('<span class="lg-in">✓ Filed in your ledger</span>')
+        await wait(1400)
+        await dismissNotif()
+      }
+
+      demoBtns.forEach((b) => (b.disabled = false))
+      busy = false
+    }
+
+    demoBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        run(btn.dataset.sim).catch(() => {
+          busy = false
+          demoBtns.forEach((b) => (b.disabled = false))
+        })
+      })
+    })
   }
 
   /* ---------- Scroll reveal ---------- */
