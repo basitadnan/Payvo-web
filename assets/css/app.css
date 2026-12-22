@@ -1,0 +1,146 @@
+/* =========================================================================
+   Payvo — site layout: nav, footer. Section styles live next to their
+   commits below this block.
+   ========================================================================= */
+
+/* ---------- Nav ---------- */
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: color-mix(in srgb, var(--page) 88%, transparent);
+  backdrop-filter: blur(14px) saturate(1.4);
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--dur-base) var(--ease-out), background var(--dur-base) var(--ease-out);
+}
+
+.nav.is-scrolled {
+  border-bottom-color: var(--rule);
+  background: color-mix(in srgb, var(--page) 94%, transparent);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  height: var(--nav-h);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-3);
+  flex: none;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #12876b, #0b6b53 52%, #064234);
+  color: #fff;
+  box-shadow: var(--shadow-xs);
+}
+
+.brand-mark svg {
+  width: 15px;
+  height: 21px;
+}
+
+.brand-name {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  letter-spacing: var(--tracking-snug);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: var(--s-1);
+  margin-left: var(--s-5);
+}
+
+.nav-links a {
+  padding: 8px 12px;
+  border-radius: var(--r-sm);
+  font-size: var(--text-md);
+  font-weight: 500;
+  color: var(--muted);
+  transition: color var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out);
+}
+
+.nav-links a:hover {
+  color: var(--ink);
+  background: var(--inset);
+}
+
+.nav-links a.is-current {
+  color: var(--ink);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  margin-left: auto;
+}
+
+.nav-burger {
+  display: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-sm);
+  border: var(--hairline);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+/* ---------- Footer ---------- */
+
+.foot {
+  border-top: var(--hairline);
+  padding: var(--s-8) 0 var(--s-9);
+  margin-top: var(--s-10);
+}
+
+.foot-inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+}
+
+.foot-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.foot-note {
+  font-size: var(--text-sm);
+  color: var(--muted);
+  max-width: 62ch;
+}
+
+@media (max-width: 900px) {
+  .nav-links {
+    display: none;
+  }
+
+  .nav-burger {
+    display: grid;
+  }
+}
+
+@media (max-width: 560px) {
+  .wrap {
+    padding: 0 var(--s-4);
+  }
+
+  .nav-actions .btn {
+    display: none;
+  }
+}
