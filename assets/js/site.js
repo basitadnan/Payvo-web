@@ -350,23 +350,28 @@
     })
   }
 
-  /* ---------- Download: version + size from update.json ---------- */
+  /* ---------- Release info from update.json ---------- */
   const metaEl = $('#apk-meta')
-  if (metaEl && window.fetch) {
+  const releaseVersion = $('#release-version')
+  const releaseNotes = $('#release-notes')
+  if ((metaEl || releaseVersion || releaseNotes) && window.fetch) {
     fetch('update.json', { cache: 'no-store' })
       .then((res) => (res.ok ? res.json() : null))
       .then((manifest) => {
         if (!manifest || !manifest.versionName) return
-        const name = (manifest.apkUrl || '').split('/').pop() || 'Payvo.apk'
-        const parts = [name]
-        if (manifest.sizeBytes) {
-          parts.push('~' + (manifest.sizeBytes / 1024 / 1024).toFixed(1) + ' MB')
+
+        if (metaEl) {
+          const name = (manifest.apkUrl || '').split('/').pop() || 'Payvo.apk'
+          const parts = [name]
+          if (manifest.sizeBytes) {
+            parts.push('~' + (manifest.sizeBytes / 1024 / 1024).toFixed(1) + ' MB')
+          }
+          parts.push('v' + manifest.versionName)
+          parts.push('Android 8.0+')
+          metaEl.innerHTML = parts.map((t) => '<span>' + t + '</span>').join('<i>·</i>')
         }
-        parts.push('v' + manifest.versionName)
-        parts.push('Android 8.0+')
-        metaEl.innerHTML = parts
-          .map((t) => '<span>' + t + '</span>')
-          .join('<i>·</i>')
+        if (releaseVersion) releaseVersion.textContent = 'v' + manifest.versionName
+        if (releaseNotes && manifest.notes) releaseNotes.textContent = manifest.notes
       })
       .catch(() => {
         /* keep the static fallback */
