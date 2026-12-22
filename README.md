@@ -1,78 +1,68 @@
-# Payvo
+# Payvo — website
 
-**Track every rupee, automatically.**
+The landing page for **Payvo**, the Android ledger that reads Easypaisa and NayaPay
+notifications. Static HTML/CSS/JS, no build step, no framework — open `index.html`
+and it runs.
 
-Payvo is an Android expense tracker that captures your transactions the moment they happen — no manual entry, no spreadsheets. It reads payment notifications from apps like Easypaisa and NayaPay, parses the amount and merchant, and logs them straight into your spending history.
+The design is lifted from the app itself: `Color.kt` / `Theme.kt` for the palette
+(ledger paper + jade, OLED dark, the four accent colours), `PayvoShapes` for the
+28 / 14 / pill radius set, and the launcher mark for the brand.
 
----
+## Structure
 
-## ✨ Features
-
-- **Automatic transaction capture** — Uses Android's Notification Listener to detect payment notifications in real time, so you never have to type in an expense manually.
-- **Multi-app support** — Currently supports Easypaisa and NayaPay, with JazzCash integration on the way.
-- **Local-first & private** — Your financial data stays on your device. No cloud sync, no third-party servers.
-- **Clean, modern UI** — Built with Jetpack Compose for a smooth, native Android experience.
-- **Reliable persistence** — Transactions are parsed and stored in a local Room database, so your history is always accurate and available offline.
-
-## 📱 How It Works
-
-1. Grant Payvo notification access permission.
-2. Payvo listens for incoming notifications from supported payment apps.
-3. When a transaction notification arrives, Payvo parses out the amount, merchant, and transaction type using app-specific pattern matching.
-4. The parsed transaction is saved to your local database and instantly reflected in your spending dashboard.
-
-## 🛠️ Built With
-
-- **Kotlin**
-- **Jetpack Compose** — declarative UI
-- **Room** — local persistence
-- **NotificationListenerService** — real-time transaction capture
-
-## 🗺️ Roadmap
-
-- [ ] JazzCash notification parsing
-- [ ] Generic, app-agnostic parsing engine (package-name whitelist instead of per-app templates)
-- [ ] Spending insights & category breakdowns
-- [ ] Budget goals and alerts
-
-## 🔒 Privacy
-
-Payvo only reads notifications from the payment apps you use — it never accesses your messages, contacts, or other unrelated notifications. All parsed data is stored locally on your device.
-
-## 📦 Installation
-
-### Option 1: Download the APK
-Grab the latest APK ([Payvo-v1.2.2.apk](Payvo-v1.2.2.apk)) and install it on your Android device. You'll need to grant notification access permission during setup for automatic transaction capture to work.
-
-### Option 2: Build from source
-
-**Prerequisites**
-- [Android Studio](https://developer.android.com/studio) (Giraffe or newer recommended)
-- JDK 17+
-- An Android device or emulator running API 26+
-
-**Clone the repository**
-```bash
-git clone https://github.com/basitadnan/payvo.git
-cd payvo
+```
+index.html              landing page
+privacy.html            privacy policy
+terms.html              terms of use
+update.json             release manifest — read by the app AND the site
+Payvo-v1.2.2.apk        current signed release
+favicon.svg             app launcher tile
+site.webmanifest        installable-site manifest
+robots.txt
+assets/
+  css/tokens.css        design tokens (light/dark, accents, spacing, radius, motion)
+  css/base.css          reset, type scale, buttons, chips, cards, reveal
+  css/app.css           section styles
+  js/site.js            nav, theme/accent, hero loop, demo engine, manifest fetch
+  brand/mark.svg        launcher glyph on its own
+  og.png                social card (1200×630)
+  icon-192.png, icon-512.png, apple-touch-icon.png
 ```
 
-**Open and run**
-1. Open the project folder in Android Studio.
-2. Let Gradle sync finish (this may take a few minutes on first run).
-3. Connect a device (or start an emulator) and hit **Run** ▶️, or build a debug APK directly:
-   ```bash
-   ./gradlew assembleDebug
-   ```
-4. The generated APK will be in `app/build/outputs/apk/debug/`.
+## Preview locally
 
-**Grant permissions**
-On first launch, Payvo will prompt you to enable Notification Access under Android Settings → Apps → Special app access → Notification access. This is required for automatic transaction capture.
+```bash
+python -m http.server 8123
+# then open http://127.0.0.1:8123/
+```
 
-## 📄 License
+A static server (not `file://`) is needed so `fetch('update.json')` works.
 
-[Add your license here]
+## Releasing a new version
 
----
+1. In the app repo, bump `versionCode` / `versionName`, build the signed APK.
+2. Copy it here as `Payvo-v<version>.apk` and delete the previous one.
+3. Update `update.json`: `versionCode`, `versionName`, `apkUrl`, `notes`,
+   `sizeBytes`. The app reads the first four; the site reads all five.
+4. Point the download button in `index.html` (`#apk-link`) and the two static
+   fallbacks at the new filename.
+5. Commit and push.
 
-*Payvo — expense tracking that keeps up with you.*
+The page also reads `update.json` at runtime, so the version chip, release notes
+and APK meta line update themselves once the manifest is right.
+
+## Design notes
+
+- **Light is the default** (warm `#f6f4ef` paper); dark is the app's OLED scheme.
+  A stored choice is applied before first paint by the inline script in `<head>`.
+- **Accents** — Jade, Indigo, Amber, Rose — mirror the in-app Accent picker and
+  live on `data-accent` on `<html>`. The hero gradient stays jade on every accent
+  because the app's `heroGradient` is fixed to `LedgerJade`.
+- **No GSAP, no Tailwind.** Motion is CSS transitions plus a small
+  `IntersectionObserver` reveal; everything respects `prefers-reduced-motion`.
+- Phone mockups are `aria-hidden`; their meaning is carried by captions and
+  visually-hidden text.
+
+## License
+
+Noncommercial — clone freely, commercial use reserved. See `LICENSE`.
