@@ -1,7 +1,7 @@
 {
-  "versionCode": 14,
-  "versionName": "1.2.2",
-  "apkUrl": "https://github.com/basitadnan/Payvo-web/raw/main/Payvo-v1.2.2.apk",
-  "notes": "Update checks now reach the hosted release manifest. This is the first build that can tell you about new versions.",
-  "sizeBytes": 7230503
+  "versionCode": 15,
+  "versionName": "1.3.0",
+  "apkUrl": "https://github.com/basitadnan/Payvo-web/raw/main/Payvo-v1.3.0.apk",
+  "notes": "Savings goals are here: set a goal and Payvo holds the instalments back from your spendable balance. The new Savings guard also holds back Easypaisa Send Money payments over your limit.",
+  "sizeBytes": 7331087
 }
