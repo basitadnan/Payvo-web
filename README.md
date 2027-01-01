@@ -15,7 +15,7 @@ index.html              landing page
 privacy.html            privacy policy
 terms.html              terms of use
 update.json             release manifest — read by the app AND the site
-Payvo-v1.3.0.apk        current signed release
+Payvo-v1.3.1.apk        current signed release
 favicon.svg             app launcher tile
 site.webmanifest        installable-site manifest
 robots.txt
